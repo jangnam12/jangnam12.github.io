@@ -43,6 +43,7 @@ function renderProjects(){
 }
 function openProject(i){
  const p=programs[i],modal=$('dialog'),screen=$('#detail')
+ const credit=p.credit?.[english?1:0]?.trim()
  modal.classList.add('projectDialog')
  screen.innerHTML=`<div class="projectInner"><div class="photoViewer">
  <figure><div id="largePhoto"></div><figcaption aria-live="polite"></figcaption></figure>
@@ -50,7 +51,7 @@ function openProject(i){
  </div><div class="projectInfo"><div class="programDate">${pair(p.date)}</div><h2 id="modalTitle">${pair(p.title)}</h2><p class="programAgency">${pair(p.agency)}</p>
  <dl>${p.stats.map(([v,k,e])=>`<div><dt>${localized([k,e])}</dt><dd>${v}</dd></div>`).join('')}</dl>
  ${p.notes.map(([k,e,body,eng])=>`<h3>${localized([k,e])}</h3><p>${localized([body,eng])}</p>`).join('')}
- <p class="credit">${T('자료','Source')} · ${pair(p.credit)}</p></div></div>`
+ ${credit?`<p class="credit">${T('자료','Source')} · ${credit}</p>`:''}</div></div>`
  function selectPhoto(j){
  const item=p.photos[j]
  $('#largePhoto').innerHTML=galleryImage(item).replace('loading="lazy"','loading="eager"')

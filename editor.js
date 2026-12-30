@@ -243,15 +243,41 @@ function manage(key){
   })
  })
 }
+function creditEditor(program){
+ const box=node('div',fields,'nested')
+ function renderCredit(){
+  box.replaceChildren()
+  if(!program.credit){
+   btn(box,'+ 자료 출처 추가',()=>{
+    program.credit=['','']
+    renderCredit()
+    box.querySelector('textarea').focus()
+   })
+   return
+  }
+  const head=node('div',box,'groupHead')
+  node('strong',head,'','자료 출처 (선택)')
+  btn(head,'한글·영문 출처 삭제',()=>{
+   delete program.credit
+   formDirty=true
+   renderCredit()
+   box.querySelector('button').focus()
+  },'danger')
+  node('p',box,'hint','비워 둔 언어에서는 출처가 표시되지 않습니다.')
+  dual(box,'자료 출처',program.credit,2)
+ }
+ renderCredit()
+}
 function editItem(key,i){
  const blank={
   areas:[['',''],['',''],'topic-0.webp'],papers:['','','','','','','',''],courses:[['',''],['','']],studies:['','','','',''],
-  programs:{title:['',''],date:['',''],agency:['',''],brief:['',''],credit:['',''],badge:['',''],photos:[['stadium.webp','','']],stats:[],notes:[]}
+  programs:{title:['',''],date:['',''],agency:['',''],brief:['',''],badge:['',''],photos:[['stadium.webp','','']],stats:[],notes:[]}
  }
  const exists=!!data[key][i],r=clone(data[key][i]||blank[key])
  openPanel(labels[key]+(exists?' 수정':' 추가'),()=>{
   if(!(key==='papers'||key==='studies'?(r[1].trim()||r[2].trim()):localized(key==='programs'?r.title:r[0]).trim()))return '제목을 입력하세요.'
   if(key==='papers'&&r[6]&&!/^(10\.\d{4,9}\/|https:\/\/)/.test(r[6]))return 'DOI 또는 https:// 로 시작하는 주소를 입력하세요.'
+  if(key==='programs'&&!r.credit?.some(s=>s.trim()))delete r.credit
   mutate(d=>{if(!exists&&['papers','programs','studies'].includes(key))d[key].unshift(r);else d[key][i]=r})
   if(key==='papers'){filter=0;$('#query').value='';expanded=true;list()}
  })
@@ -282,7 +308,7 @@ function editItem(key,i){
   node('p',fields,'hint','처음 두 개의 성과 지표가 목록에 표시됩니다. 단위는 항목명 뒤에 괄호로 넣으세요. 예) 등록 인원(명)')
   nested(fields,'성과 지표',r.stats,['','',''],(p,x)=>{input(p,'수치',x,0);dual(p,'항목명',x,1,1)})
   nested(fields,'상세 설명',r.notes,['','','',''],(p,x)=>{dual(p,'소제목',x);dual(p,'본문',x,5,2)})
-  dual(fields,'자료 출처',r.credit,2)
+  creditEditor(r)
  }
 }
 document.addEventListener('click',e=>{

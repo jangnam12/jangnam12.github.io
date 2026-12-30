@@ -55,10 +55,6 @@ const defaults = {
      "A student coach guides a participant through a lat pulldown."
     ]
    ],
-   "credit": [
-    "PAICHAI MOVE 결과보고서 초안. 사진은 김기탁 교수의 기조발표 자료(2026년 12월 17일)에서 발췌했습니다.",
-    "PAICHAI MOVE draft report. Photo from K. Kim’s keynote slides, 17 December 2026."
-   ],
    "badge": [
     "",
     ""
@@ -139,10 +135,6 @@ const defaults = {
      "Students reviewing the designs together."
     ]
    ],
-   "credit": [
-    "Paichai With U 「배재, 한 걸음 더: 액티브 넛지 프로젝트」 결과보고서.",
-    "Paichai With U, One More Step: Active Nudge Project report."
-   ],
    "badge": [
     "",
     ""
@@ -212,10 +204,6 @@ const defaults = {
      "교내 운동시설에서 진행한 그룹 수업",
      "A group session at the campus fitness facility."
     ]
-   ],
-   "credit": [
-    "Paichai With U 「배재 With U 건강교실」 결과보고서, 2026년 7월.",
-    "Paichai With U Community Fitness report, July 2026."
    ],
    "badge": [
     "",
