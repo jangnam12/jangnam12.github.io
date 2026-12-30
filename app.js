@@ -31,13 +31,15 @@ function galleryImage(photo){
 function renderProjects(){
  const feature=programs.map((p,i)=>`<article class="program">
  <button class="featurePic" data-project="${i}" aria-haspopup="dialog" aria-label="${pair(p.title)}">${galleryImage(p.photos[0])}${pair(p.badge)?'<small>'+pair(p.badge)+'</small>':''}<span>${plus}</span></button>
- <div class="programDate">${pair(p.date)}</div><h3>${pair(p.title)}</h3><p>${pair(p.brief)}</p>
+ <div class="programDate">${pair(p.date)}</div><h4>${pair(p.title)}</h4><p>${pair(p.brief)}</p>
  <div class="summaryData">${p.stats.slice(0,2).map(([v,k,e])=>'<span>'+T(k.split('(')[0],'')+' <b>'+v+'</b>'+T((k.match(/\(([^)]+)\)$/)?.[1]||''),' '+e.toLowerCase().replace('pt sessions','PT sessions'))+'</span>').join('')}</div>
  <button class="readReport" data-project="${i}" aria-haspopup="dialog" aria-label="${pair(p.title)} · ${T('사진과 성과 보기','View project')}">${T('사진과 성과 보기','Photos & results')}</button></article>`).join('')
- $('#work').innerHTML=`<div class="programs">${feature}</div>
- <details class="symposium" data-event><summary><span><small>${esc(localized(data.text.event0))}</small>${esc(localized(data.text.event1))}</span>${plus}</summary><p>${esc(localized(data.text.event2))}</p></details>
- <div class="studyTitle"><h3>${T('연구 프로젝트','Research Projects')}</h3><span>${T('연구원으로 참여한 과제 '+studies.length+'건',studies.length+' projects as a research team member')}</span></div>
- <ul class="studies">${studies.map(([date,ko,en,org,eng])=>`<li><span>${date}</span><strong>${localized([ko,en])}</strong><span>${localized([org,eng])}</span></li>`).join('')}</ul>`
+ $('#work').innerHTML=`<section id="commissioned" aria-labelledby="researchTitle">
+ <div class="projectHeading"><h3 id="researchTitle">${T('연구용역','Commissioned Research')}</h3><span>${T('연구원으로 참여한 과제 '+studies.length+'건','Research team member · '+studies.length+(studies.length===1?' project':' projects'))}</span></div>
+ <ul class="studies">${studies.map(([date,ko,en,org,eng])=>`<li><span>${date}</span><strong>${localized([ko,en])}</strong><span>${localized([org,eng])}</span></li>`).join('')}</ul></section>
+ <section id="programs" aria-labelledby="programTitle">
+ <div class="projectHeading"><h3 id="programTitle">${T('비교과 프로그램','Co-curricular Programs')}</h3><span>${T('학부생 참여','Undergraduate participation')}</span></div>
+ <div class="programs">${feature}</div></section>`
 }
 function openProject(i){
  const p=programs[i],modal=$('dialog'),screen=$('#detail')
@@ -80,7 +82,8 @@ function render(){
 }
 function lang(v){
  if(english===v)return
- const current=$('nav [aria-current]')?.hash
+ let current=$('nav [aria-current]')?.hash
+ if(current==='#projects' && $('#programs').getBoundingClientRect().top<$('.dock').offsetHeight+48)current='#programs'
  english=v;render();const u=new URL(location.href);u.searchParams.set('lang',T('ko','en'));history.replaceState(null,'',u)
  if(current&&current!=='#top')$(current).scrollIntoView({behavior:'instant'})
 }

@@ -123,16 +123,18 @@ nav a:hover svg,nav a[aria-current] svg{color:#a8680f}
 .featurePic:hover img{transform:scale(1.04)}
 .featurePic span{position:absolute;right:15px;bottom:15px;display:grid;place-items:center;border-radius:50%;width:34px;height:34px;background:#0a203dd9;color:white;border:1px solid #fff8}
 .programDate{font:700 .91rem/1.45 var(--strong);color:#855519;letter-spacing:.01em;margin:20px 0 7px}
-.program h3{font-size:clamp(1.18rem,1.52vw,1.39rem);line-height:1.38;letter-spacing:-.04em}
+.program h4{font-size:clamp(1.18rem,1.52vw,1.39rem);line-height:1.38;letter-spacing:-.04em}
 .program p{margin:12px 0 18px;color:#405268;line-height:1.78}
 .summaryData{display:flex;align-items:baseline;gap:10px 16px;flex-wrap:wrap;margin-top:auto;border-top:1px solid var(--line);padding-top:14px;font-size:.95rem;width:100%;color:var(--muted)}
 .summaryData b{color:var(--ink);font:700 1.28rem/1 var(--strong)}
 .readReport{font:700 .97rem var(--strong);padding:10px 0 5px;border-bottom:2px solid #d09d50}
 .readReport:hover{color:#90520d}
-.symposium{margin-top:36px;border-top:1px solid var(--line)}
-.studyTitle{display:flex;align-items:baseline;gap:7px 17px;flex-wrap:wrap;margin:54px 0 20px}
-.studyTitle h3{font-size:1.55rem;letter-spacing:-.035em}
-.studyTitle span{font-size:.96rem;color:var(--muted)}
+#commissioned,#programs{scroll-margin-top:20px}
+#programs{margin-top:54px}
+.program h4{margin:0;font-family:var(--strong);font-weight:700}
+.projectHeading{display:flex;align-items:baseline;gap:7px 17px;flex-wrap:wrap;margin:0 0 20px}
+.projectHeading h3{font-size:1.55rem;letter-spacing:-.035em}
+.projectHeading span{font-size:.96rem;color:var(--muted)}
 .studies{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
 .studies li{display:grid;align-items:center;gap:26px;grid-template-columns:155px 1fr 25%;border-bottom:1px solid var(--line);padding:19px 0}
 .studies span{font-size:.95rem;color:var(--muted);line-height:1.5;font-variant-numeric:tabular-nums}
@@ -166,7 +168,7 @@ dialog.projectDialog{width:min(1030px,94vw);max-height:91dvh;overscroll-behavior
 .projectInfo{padding:34px 22px}
 .photoViewer{padding:30px 18px}
 .summaryData{font-size:.89rem;gap:9px}
-.program h3{font-size:1.11rem}
+.program h4{font-size:1.11rem}
 }
 @media(max-width:790px),(max-height:570px){
 .projectInner{display:block;background:white}
@@ -182,12 +184,14 @@ dialog.projectDialog{width:min(1030px,94vw);max-height:91dvh;overscroll-behavior
 }
 @media(max-width:735px){
 .programs{grid-template-columns:1fr;gap:37px}
-.program h3{font-size:1.28rem}
+.program h4{font-size:1.28rem}
 .program p{margin:9px 0 13px}
 .summaryData{font-size:.95rem;gap:16px}
 .programDate{margin-top:15px}
 .studies li{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:16px 0}
-.studyTitle{margin-top:34px}
+#programs{margin-top:38px}
+.projectHeading{gap:3px 12px}
+.projectHeading h3{font-size:1.23rem}
 .studies span{font-size:.9rem}
 }
 

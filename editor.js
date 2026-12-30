@@ -2,8 +2,10 @@
 const clone=x=>structuredClone(x),localized=a=>T(a[0],a[1])||a[0]||a[1]||''
 const panel=$('#panel'),fields=$('#fields')
 let owner=false,editing=false,previewing=false,busy=false,steps=[],saved,data,timer,formDirty=false,pending=false
-const labels={areas:'연구 분야',papers:'논문',programs:'프로젝트',studies:'연구 과제',courses:'강의',records:'약력'}
-const bindings=$$('[data-en],.label,#fullName,.degree,.email,a[href^="tel:"],.bottom>span,.title small')
+const labels={areas:'연구 분야',papers:'논문',programs:'비교과 프로그램',studies:'연구용역',courses:'강의',records:'약력'}
+const bindings=$$('[data-en]:not(#cvPrograms),.label,#fullName,.degree,.email,a[href^="tel:"],.bottom>span,.title small')
+// Keep existing line numbers in exported content files when adding a CV link.
+if($('#cvPrograms'))bindings.push($('#cvPrograms'))
 bindings.forEach((el,i)=>{
  const key=el.id||'line'+i,ko=el.innerHTML.includes('<br>')?el.innerHTML.split('<br>').map(s=>s.trim()).join('\n'):el.textContent
  el.dataset.line=key;defaults.text[key]??=[ko,el.dataset.en||ko]
@@ -73,7 +75,7 @@ function decorate(){
  if(!on)return
  const hero=node('div',$('.info'),'manage heroControls')
  for(const [key,label] of [['portrait','프로필 사진'],['background','배경 사진'],['cv','이력서 PDF']])btn(hero,label+' 변경',()=>fileDialog(key,label))
- for(const [key,sel] of Object.entries({areas:'#research .title',papers:'#papers .title',programs:'#projects .title',studies:'.studyTitle',courses:'#teaching .title',records:'#about .title'})){
+ for(const [key,sel] of Object.entries({areas:'#research .title',papers:'#papers .title',programs:'#programs .projectHeading',studies:'#commissioned .projectHeading',courses:'#teaching .title',records:'#about .title'})){
   btn($(sel),labels[key]+' 관리',()=>manage(key),'manage')
  }
 }
@@ -151,11 +153,6 @@ function textDialog(el){
  else dual(fields,name,a,a.some(s=>s.length>35)?7:2)
  const focus=fields.querySelectorAll('input,textarea')[english&&!shared?1:0]
  focus.focus();focus.select()
-}
-function eventDialog(){
- const a=clone(data.text)
- openPanel('행사 수정',()=>{mutate(d=>d.text=a)})
- dual(fields,'날짜',a.event0);dual(fields,'행사명',a.event1,2);dual(fields,'소개',a.event2,6)
 }
 function fileInput(parent,name,obj,key,pdf=false){
  const box=node('div',parent,'upload'),view=node(pdf?'a':'img',box)
@@ -271,13 +268,13 @@ function editItem(key,i){
   fileInput(fields,'대표 사진',r,2)
   dual(fields,'제목',r[0]);dual(fields,'연구 소개',r[1],7)
  }else if(key==='studies'){
-  input(fields,'기간',r,0);dual(fields,'과제명',r,3,1);dual(fields,'기관',r,2,3)
+  input(fields,'기간',r,0);dual(fields,'과제명',r,3,1);dual(fields,'발주처',r,2,3)
  }else if(key==='courses'){
   dual(fields,'분류',r[0]);dual(fields,'과목',r[1],4)
  }else if(key==='records'){
   dual(fields,'분류',r[0]);nested(fields,'이력',r[1],['','',''],(p,x)=>{input(p,'기간',x,0);dual(p,'내용',x,3,1)})
  }else if(key==='programs'){
-  dual(fields,'프로젝트명',r.title,2)
+  dual(fields,'프로그램명',r.title,2)
   node('p',fields,'hint','첫 번째 사진이 대표 사진입니다. 추가한 사진은 파일을 선택해 교체하세요.')
   nested(fields,'사진',r.photos,['stadium.webp','',''],(p,x)=>{fileInput(p,'사진',x,0);dual(p,'사진 설명',x,2,1)},true)
   dual(fields,'사진 위 표시 문구',r.badge)
@@ -295,7 +292,6 @@ document.addEventListener('click',e=>{
  const line=target.closest('[data-line]')
  if(line)return handle(()=>textDialog(line))
  if(target.closest('.portrait'))return handle(()=>fileDialog('portrait','프로필 사진'))
- if(target.closest('[data-event]'))return handle(eventDialog)
  for(const [sel,key] of [['.topic','areas'],['.program','programs'],['.studies li','studies'],['.course','courses'],['#history details','records'],['#results .paper','papers']]){
   const item=target.closest(sel)
   if(item)return handle(()=>editItem(key,key==='papers'?Number(item.dataset.row):$$(sel).indexOf(item)))
@@ -304,6 +300,6 @@ document.addEventListener('click',e=>{
 function loadHome(){
  owner=location.protocol==='file:'||new URLSearchParams(location.search).get('edit')==='1'
  data=clone(defaults);saved=clone(data);draw()
- if(location.hash&&$$('nav a').some(a=>a.hash===location.hash))$(location.hash).scrollIntoView({behavior:'instant'})
+ if(location.hash&&$$('nav a, #cvLinks a[href^="#"]').some(a=>a.hash===location.hash))$(location.hash).scrollIntoView({behavior:'instant'})
 }
 loadHome()

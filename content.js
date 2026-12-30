@@ -14,8 +14,8 @@ const defaults = {
     "Pai Chai University · Sport and Culture Program"
    ],
    "brief": [
-    "교직원과 인근 주민이 캠퍼스에서 소그룹으로 운동했습니다. 학생 지도자는 참여자의 체력과 몸 상태에 맞춰 동작과 강도를 조절했습니다.",
-    "University employees and local residents trained in small groups on campus. Student coaches adapted exercises to each participant’s fitness and mobility."
+    "학부생들이 교직원과 지역 주민을 대상으로 소그룹 운동을 지도했습니다. 참여자의 체력과 몸 상태에 맞춰 동작과 강도를 조절했습니다.",
+    "Undergraduate coaches led small-group training for university employees and local residents, adapting exercises to each participant’s fitness and mobility."
    ],
    "stats": [
     [
@@ -56,8 +56,8 @@ const defaults = {
     ]
    ],
    "credit": [
-    "PAICHAI MOVE 결과보고서 초안 및 2026 스포츠진흥 심포지엄 기조발표 자료(김기탁, 12월 17일). 사진은 기조발표 자료에서 발췌했습니다.",
-    "PAICHAI MOVE draft report and K. Kim’s keynote at the Sport Promotion Symposium, 17 December 2026. Photo from the keynote slides."
+    "PAICHAI MOVE 결과보고서 초안. 사진은 김기탁 교수의 기조발표 자료(2026년 12월 17일)에서 발췌했습니다.",
+    "PAICHAI MOVE draft report. Photo from K. Kim’s keynote slides, 17 December 2026."
    ],
    "badge": [
     "",
@@ -78,8 +78,8 @@ const defaults = {
     "Pai Chai University · Paichai With U"
    ],
    "brief": [
-    "학생들은 엘리베이터 앞에서 계단이 눈에 띄지 않는 이유와 트랙에서 거리를 가늠하기 어려운 이유를 살펴보고, 걷기를 제안하는 안내물을 디자인했습니다.",
-    "Students investigated why people overlook the stairs or struggle to judge distances on the track. They then designed prompts to make walking an easier choice."
+    "학부생들이 계단 이용을 권하는 그림과 트랙의 거리 표시를 디자인하고, 도솔산 산책을 제안하는 달력을 만들었습니다.",
+    "Undergraduates designed stair graphics and track distance markers and created a calendar encouraging walks on nearby Dosolsan Mountain."
    ],
    "stats": [
     [
@@ -162,8 +162,8 @@ const defaults = {
     "Pai Chai University · Paichai With U"
    ],
    "brief": [
-    "교직원과 지역 주민에게 무료 운동 지도를 제공했습니다. 개별 피드백을 선호하는 참여자들의 의견을 반영해 학생 지도자 한 명이 1~3명을 맡았습니다.",
-    "The program offered free coaching to employees and residents. Participants preferred individual feedback, so the team shifted its focus to small-group training."
+    "학부생들이 교직원과 지역 주민에게 무료로 운동을 지도했습니다. 개별 피드백을 원하는 참여자들의 의견을 반영해 학생 한 명이 1~3명을 맡았습니다.",
+    "Undergraduates offered free exercise coaching to university employees and local residents. Each student coached one to three participants so everyone could receive individual feedback."
    ],
    "stats": [
     [
@@ -568,18 +568,5 @@ const defaults = {
  "portrait": "profile.webp",
  "background": "stadium.webp",
  "cv": "Namkyeong_Jang_CV.pdf",
- "text": {
-  "event0": [
-   "2026년 12월 17일",
-   "17 Dec 2026"
-  ],
-  "event1": [
-   "피클볼 체험 및 스포츠진흥 심포지엄",
-   "Pickleball Workshop & Sport Promotion Symposium"
-  ],
-  "event2": [
-   "참가자들이 피클볼을 직접 해 보고 퀴즈로 경기 규칙을 익혔습니다. 이어진 심포지엄에서는 배재대학교 스포츠문화진흥원의 2026년 프로그램 성과를 공유하고 대학이 지역 주민의 스포츠 참여를 어떻게 지원할 수 있을지 논의했습니다.",
-   "Participants tried pickleball and tested their knowledge of the rules in a quiz. The symposium reviewed the university’s 2026 sport programs and explored how universities can support participation in community sport."
-  ]
- }
+ "text": {}
 };

@@ -1,5 +1,5 @@
 [hidden]{display:none!important}
-.lead,.bio,.projectInfo p,.course p,.time p,.program p,.inside p,.photoViewer figcaption,.symposium p{white-space:pre-line}
+.lead,.bio,.projectInfo p,.course p,.time p,.program p,.inside p,.photoViewer figcaption{white-space:pre-line}
 .hero.custom{background-size:cover;background-position:center}
 #startEdit,.manage button,button.manage,#editBar button,#panel button,.choose{
  display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;padding:8px 13px;
@@ -10,9 +10,9 @@
 #startEdit svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
 .bar .languages{margin-left:0}
 .working{padding-bottom:95px}
-.editing :is([data-line],.portrait,.topic,.program,.studies li,.course,#history details,#results .paper,.symposium){cursor:pointer;outline:1px dashed #5b89b899;outline-offset:3px;border-radius:4px}
+.editing :is([data-line],.portrait,.topic,.program,.studies li,.course,#history details,#results .paper){cursor:pointer;outline:1px dashed #5b89b899;outline-offset:3px;border-radius:4px}
 .editing :is(.hero,footer) [data-line]{outline-color:#fff7}
-.editing :is([data-line],.portrait,.topic,.program,.studies li,.course,#history details,#results .paper,.symposium):hover{outline:2px solid #eab45d;background-color:#eab45d24}
+.editing :is([data-line],.portrait,.topic,.program,.studies li,.course,#history details,#results .paper):hover{outline:2px solid #eab45d;background-color:#eab45d24}
 .editing .title,.heroControls{display:flex;flex-wrap:wrap;gap:12px}
 .heroControls{margin-top:24px;gap:8px}
 #editBar,#message{z-index:500;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#102441;color:#fff;max-width:96vw;width:max-content;border:1px solid #415673;padding:10px 13px;border-radius:16px;box-shadow:0 6px 32px #03142b47;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px}
